@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Book Search</title>
+
+<style>
+  
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1rem;color:#212529;background-color:#fff}
+    .container{width:100%;padding-right:.75rem;padding-left:.75rem;margin-right:auto;margin-left:auto}
+    @media(min-width:576px){.container{max-width:540px}}@media(min-width:768px){.container{max-width:720px}}@media(min-width:992px){.container{max-width:960px}}@media(min-width:1200px){.container{max-width:1140px}}
+    .row{display:flex;flex-wrap:wrap;margin-top:0;margin-right:-.75rem;margin-left:-.75rem}
+    .row>*{flex-shrink:0;width:100%;max-width:100%;padding-right:.75rem;padding-left:.75rem}
+    .col-12{flex:0 0 auto;width:100%}
+    @media(min-width:576px){.col-sm-6{flex:0 0 auto;width:50%}}
+    @media(min-width:992px){.col-lg-4{flex:0 0 auto;width:33.33333333%}}
+    .mt-3{margin-top:1rem!important}.mt-4{margin-top:1.5rem!important}.mb-4{margin-bottom:1.5rem!important}
+    .form-control{display:block;width:100%;padding:.375rem .75rem;font-size:1rem;font-weight:400;line-height:1.5;color:#212529;background-color:#fff;border:1px solid #ced4da;border-radius:.375rem}
+    .form-control-lg{padding:.5rem 1rem;font-size:1.25rem;border-radius:.5rem}
+    .form-control-sm{padding:.25rem .5rem;font-size:.875rem;border-radius:.25rem;display:inline-block;width:auto}
+    .form-check{display:block;min-height:1.5rem;padding-left:1.5rem;margin-bottom:.125rem}
+    .form-check-input{width:1em;height:1em;margin-top:.25rem;margin-left:-1.5rem;vertical-align:top;background-color:#fff;border:1px solid rgba(0,0,0,.25);appearance:none}
+    .form-check-input:checked{background-color:#0d6efd;border-color:#0d6efd;background-image:url("data:image/svg+xml,%3csvg xmlns='http://w3.org' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fff'/%3e%3c/svg%3e")}
+    .form-check-input[type=radio]{border-radius:50%}
+    .form-check-inline{display:inline-block;margin-right:1rem}
+    .card{position:relative;display:flex;flex-direction:column;min-width:0;background-color:#fff;border:1px solid rgba(0,0,0,.125);border-radius:.25rem}
+    .card-body{flex:1 1 auto;padding:1rem}
+    .card-title{margin-bottom:.5rem}.text-center{text-align:center!important}.text-muted{color:#6c757d!important}
+</style>
+</head>
+<body>
+<main class="container">
+<div class="row mb-4 mt-4">
+
+<img src="img/book-edu.jpeg" alt="" class="img-fluid" style="width: 25%" />
+<div class="col-12 mt-4">
+<input
+class="form-control form-control-lg"
+type="text"
+placeholder="Search"
+id="keyword"
+name="search"
+/>
+</div>
+<div class="col-12 mt-3">
+<div class="form-check form-check-inline">
+<input
+class="form-check-input"
+type="radio"
+name="filter"
+value="title"
+id="filter_title"
+checked
+/>
+<label class="form-check-label" for="filter_title"> Title </label>
+</div>
+
+<div class="form-check form-check-inline">
+<input class="form-check-input" type="radio" name="filter" value="author" id="filter_author" />
+<label class="form-check-label" for="filter_author"> Author </label>
+</div>
+<div class="form-check form-check-inline">
+<input class="form-check-input" type="radio" name="filter" value="publisher" id="filter_publisher" />
+<label class="form-check-label" for="filter_publisher"> Publisher </label>
+</div>
+<div class="form-check form-check-inline">
+<input class="form-check-input" type="radio" name="filter" value="title_year" id="filter_title_year" />
+<label class="form-check-label" for="filter_title_year"> Title & Year : </label>
+<input type="text" class="form-control form-control-sm" id="year_input" value="2018" style="width: 80px;" />
+</div>
+</div>
+</div>
+
+
+<div class="row">
+<div class="col-sm-6 col-lg-4 mb-4 book">
+<div class="card text-center">
+<div class="card-body">
+<img src="img/buku1.jpeg" width="150px" height="200px" style="margin-bottom: 10px;"/>
+<h5 class="card-title title">Menguasai Pemrograman Berorientasi Objek</h5>
+<p class="card-text author">Ade Rahmat Iskandar</p>
+<p class="card-text text-muted publisher">Informatika <small class="year">2020</small></p>
+</div>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4 mb-4 book">
+<div class="card text-center">
+<div class="card-body">
+<img src="img/buku2.jpeg" width="150px" height="200px" style="margin-bottom: 10px;"/>
+<h5 class="card-title title">Dasar-Dasar Pemrograman dengan .NET</h5>
+<p class="card-text author">Ade Rahmat Iskandar</p>
+<p class="card-text text-muted publisher">Informatika <small class="year">2019</small></p>
+</div>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4 mb-4 book">
+<div class="card text-center">
+<div class="card-body">
+<img src="img/buku3.jpeg" width="150px" height="200px" style="margin-bottom: 10px;"/>
+<h5 class="card-title title">Metodologi Pengembangan Sistem Informasi</h5>
+<p class="card-text author">Samiaji Sarosa</p>
+<p class="card-text text-muted publisher">Indeks <small class="year">2017</small></p>
+</div>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4 mb-4 book">
+<div class="card text-center">
+<div class="card-body">
+<img src="img/buku4.jpeg" width="150px" height="200px" style="margin-bottom: 10px;"/>
+<h5 class="card-title title">Struktur Data</h5>
+<p class="card-text author">Rosa A.S</p>
+<p class="card-text text-muted publisher">Modula <small class="year">2018</small></p>
+</div>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4 mb-4 book">
+<div class="card text-center">
+<div class="card-body">
+<img src="img/buku5.jpeg" width="150px" height="200px" style="margin-bottom: 10px;"/>
+<h5 class="card-title title">Dasar Pemrograman Python 3</h5>
+<p class="card-text author">Abdul Kadir</p>
+<p class="card-text text-muted publisher">Andi Publisher <small class="year">2018</small></p>
+</div>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4 mb-4 book">
+<div class="card text-center">
+<div class="card-body">
+<img src="img/buku6.jpeg" width="150px" height="200px" style="margin-bottom: 10px;"/>
+<h5 class="card-title title">Sistem Basis Data Dan Sql</h5>
+<p class="card-text author">Didik Setiyadi</p>
+<p class="card-text text-muted publisher">Mitra Wacana Media <small class="year">2020</small></p>
+</div>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4 mb-4 book">
+<div class="card text-center">
+<div class="card-body">
+<img src="img/buku7.jpeg" width="150px" height="200px" style="margin-bottom: 10px;"/>
+<h5 class="card-title title">Perancangan Basis Data Teori</h5>
+<p class="card-text author">Suhartini</p>
+<p class="card-text text-muted publisher">Deepublish <small class="year">2020</small></p>
+</div>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4 mb-4 book">
+<div class="card text-center">
+<div class="card-body">
+<img src="img/buku8.jpeg" width="150px" height="200px" style="margin-bottom: 10px;"/>
+<h5 class="card-title title">Teori Dan Praktek Sistem Operasi</h5>
+<p class="card-text author">Zaid Romegar Mair</p>
+<p class="card-text text-muted publisher">Deepublish <small class="year">2018</small></p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="scriptnya.js"></script>
+</body>
+</html>
